@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Calificaciones - Universidad de Córdoba</title>
+    <link rel="stylesheet" href="CalculadoraNotas.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="brand">
+                <div class="logo">
+                    <img src="https://unicordoba.edu.co/wp-content/uploads/2023/06/logo-unicordoba.png" alt="Logo Universidad de Córdoba" width="48" height="48">
+                </div>
+                <div class="brand-copy">
+                    <span class="brand-label">Universidad de Córdoba</span>
+                    <h1>Calculadora de Calificaciones</h1>
+                    <p>Una herramienta académica para docentes y administradores de la UdeC.</p>
+                </div>
+            </div>
+            <div class="brand-panel">
+                <span class="pill">SRS 1.0</span>
+                <span class="pill pill-secondary">Frontend independiente</span>
+            </div>
+        </header>
+
+        <main class="app-container">
+            <section class="card card-highlight card-compact">
+                <div class="card-intro">
+                    <div>
+                        <p class="eyebrow">Módulo académico</p>
+                        <h2>Gestiona notas de corte con precisión</h2>
+                        <p>Configura los pesos de los cortes, agrega estudiantes y calcula la definitiva automáticamente.</p>
+                    </div>
+                    <div class="brand-mark">U</div>
+                </div>
+            </section>
+
+            <div class="grid-layout">
+                <section class="card">
+                    <div class="section-header">
+                        <h2>Configuración de porcentajes</h2>
+                        <p>Define el peso de cada corte para el cálculo definitivo.</p>
+                    </div>
+                    <form id="porcentaje-form" class="grid-form">
+                        <label>Corte 1 (%)<input type="number" id="corte1-porcentaje" min="0" max="100" step="1"></label>
+                        <label>Corte 2 (%)<input type="number" id="corte2-porcentaje" min="0" max="100" step="1"></label>
+                        <label>Corte 3 (%)<input type="number" id="corte3-porcentaje" min="0" max="100" step="1"></label>
+                        <button type="submit">Guardar porcentajes</button>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <div class="section-header">
+                        <h2>Agregar estudiante</h2>
+                        <p>Registra al estudiante con sus calificaciones de los tres cortes.</p>
+                    </div>
+                    <form id="estudiante-form" class="grid-form">
+                        <label>Nombre<input type="text" id="nombre" required></label>
+                        <label>Código<input type="text" id="codigo" required></label>
+                        <label>Corte 1<input type="number" id="corte1" min="0" max="5" step="0.1"></label>
+                        <label>Corte 2<input type="number" id="corte2" min="0" max="5" step="0.1"></label>
+                        <label>Corte 3<input type="number" id="corte3" min="0" max="5" step="0.1"></label>
+                        <button type="submit">Agregar estudiante</button>
+                    </form>
+                </section>
+
+                <section class="card full-width">
+                    <div class="toolbar">
+                        <div>
+                            <h2>Lista de estudiantes</h2>
+                            <p class="toolbar-note">Administra registros y descarga el informe en CSV.</p>
+                        </div>
+                        <div class="toolbar-actions">
+                            <button id="exportar-btn">Exportar CSV</button>
+                            <input type="file" id="importar-csv" accept="text/csv" hidden>
+                            <button id="importar-btn">Importar CSV</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="estudiantes-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Código</th>
+                                    <th>Corte 1</th>
+                                    <th>Corte 2</th>
+                                    <th>Corte 3</th>
+                                    <th>Definitiva</th>
+                                    <th>Nota 2.96</th>
+                                    <th>Nota 5.0</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <section id="message" class="message"></section>
+        </main>
+
+        <footer class="page-footer">
+            <p>Universidad de Córdoba · Calculadora de Calificaciones · Interfaz profesional y accesible.</p>
+        </footer>
+    </div>
+
+    <script src="CalculadoraNotas.js"></script>
+</body>
+</html>
